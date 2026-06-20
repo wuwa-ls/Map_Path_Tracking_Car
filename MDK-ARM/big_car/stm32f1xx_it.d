@@ -30,5 +30,4 @@ big_car\stm32f1xx_it.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex
 big_car\stm32f1xx_it.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
 big_car\stm32f1xx_it.o: ../Core/Inc/pid.h
 big_car\stm32f1xx_it.o: ../Core/Inc/stm32f1xx_it.h
-big_car\stm32f1xx_it.o: ../Core/Inc/jy91.h
 big_car\stm32f1xx_it.o: ../Core/Inc/vofa.h

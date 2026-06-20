@@ -22,7 +22,7 @@
 #include "stm32f1xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "jy91.h"
+// #include "jy91.h"  // JY91 gyroscope removed from hardware
 #include "vofa.h"
 /* USER CODE END Includes */
 
@@ -291,11 +291,12 @@ void USART1_IRQHandler(void)
 void USART2_IRQHandler(void)
 {
   /* USER CODE BEGIN USART2_IRQn 0 */
-  if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
-  {
-      __HAL_UART_CLEAR_IDLEFLAG(&huart2);
-      jy91_idle_callback();
-  }
+  // JY91 gyroscope removed — USART2 IDLE handling disabled
+  // if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
+  // {
+  //     __HAL_UART_CLEAR_IDLEFLAG(&huart2);
+  //     jy91_idle_callback();
+  // }
   /* USER CODE END USART2_IRQn 0 */
   HAL_UART_IRQHandler(&huart2);
   /* USER CODE BEGIN USART2_IRQn 1 */

@@ -34,5 +34,4 @@ big_car\main.o: ../Core/Inc/tim.h
 big_car\main.o: ../Core/Inc/usart.h
 big_car\main.o: ../Core/Inc/gpio.h
 big_car\main.o: ../Core/Inc/motor_driver.h
-big_car\main.o: ../Core/Inc/jy91.h
 big_car\main.o: ../Core/Inc/vofa.h

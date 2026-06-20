@@ -27,7 +27,7 @@
 /* USER CODE BEGIN Includes */
 #include "motor_driver.h"
 #include "pid.h"
-#include "jy91.h"
+// #include "jy91.h"  // JY91 gyroscope removed from hardware
 #include "vofa.h"
 /* USER CODE END Includes */
 
@@ -74,7 +74,7 @@
 /* USER CODE BEGIN PV */
 car_control_t car;
 static vofa_t vofa;
-static jy91_t jy91;
+// static jy91_t jy91;  // JY91 gyroscope removed from hardware
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -182,11 +182,11 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-/* initialize car control: motor driver, jy91 sensor, 4 pids, and probe left driver */
+/* initialize car control: motor driver, 4 pids, vofa */
 static void car_init(car_control_t *car)
 {
     motor_init();
-    jy91_init(&jy91);
+//    jy91_init(&jy91);
 
     pid_init(&car->pid_rf, CAR_PID_RF_KP, CAR_PID_RF_KI, CAR_PID_RF_KD,
              CAR_PID_INTEGRAL_LIMIT, CAR_PID_OUTPUT_LIMIT,

@@ -1,3 +1,6 @@
+/* JY91 gyroscope removed from hardware — whole file disabled for potential future use */
+#if 0
+
 #include "jy91.h"
 #include "usart.h"
 #include <string.h>
@@ -98,3 +101,5 @@ void jy91_idle_callback(void)
     HAL_UART_Receive_DMA(&huart2, jy91_dma_buf, JY91_DMA_BUF_SIZE);
     __HAL_UART_ENABLE_IT(&huart2, UART_IT_IDLE);
 }
+
+#endif /* 0 — JY91 disabled */

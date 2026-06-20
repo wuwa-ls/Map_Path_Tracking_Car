@@ -1,6 +1,8 @@
 #ifndef __JY91_H__
 #define __JY91_H__
 
+/* JY91 gyroscope removed from hardware — code commented out for potential future use */
+#if 0
 #include "main.h"
 
 /* JY91 sensor protocol constants */
@@ -26,5 +28,6 @@ typedef struct {
 
 extern void jy91_init(jy91_t *jy91);
 extern void jy91_idle_callback(void);  /* called from USART2 ISR, does all parsing */
+#endif /* 0 — JY91 disabled */
 
 #endif /* __JY91_H__ */
