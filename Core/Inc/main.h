@@ -43,7 +43,6 @@ typedef struct {
     pid_controller_t pid_rr;
     pid_controller_t pid_lf;
     pid_controller_t pid_lr;
-    float target_rpm;
     uint32_t last_loop_tick;
     int16_t cmd_rf;
     int16_t cmd_rr;
@@ -55,6 +54,13 @@ typedef struct {
     int16_t actual_lr;
     uint8_t encoder_ok_r;
     uint8_t encoder_ok_l;
+    float target_vx;
+    float target_vy;
+    float target_wz;
+    float target_rpm_l;
+    float target_rpm_r;
+    float kin_kv;
+    float kin_kw;
 } car_control_t;
 
 extern car_control_t car;

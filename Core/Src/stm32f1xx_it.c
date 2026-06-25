@@ -60,9 +60,9 @@
 extern TIM_HandleTypeDef htim1;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 extern DMA_HandleTypeDef hdma_usart1_tx;
-extern DMA_HandleTypeDef hdma_usart2_rx;
+extern DMA_HandleTypeDef hdma_usart3_rx;
+extern DMA_HandleTypeDef hdma_usart3_tx;
 extern UART_HandleTypeDef huart1;
-extern UART_HandleTypeDef huart2;
 extern UART_HandleTypeDef huart3;
 /* USER CODE BEGIN EV */
 
@@ -207,6 +207,34 @@ void SysTick_Handler(void)
 /******************************************************************************/
 
 /**
+  * @brief This function handles DMA1 channel2 global interrupt.
+  */
+void DMA1_Channel2_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Channel2_IRQn 0 */
+
+  /* USER CODE END DMA1_Channel2_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_usart3_tx);
+  /* USER CODE BEGIN DMA1_Channel2_IRQn 1 */
+
+  /* USER CODE END DMA1_Channel2_IRQn 1 */
+}
+
+/**
+  * @brief This function handles DMA1 channel3 global interrupt.
+  */
+void DMA1_Channel3_IRQHandler(void)
+{
+  /* USER CODE BEGIN DMA1_Channel3_IRQn 0 */
+
+  /* USER CODE END DMA1_Channel3_IRQn 0 */
+  HAL_DMA_IRQHandler(&hdma_usart3_rx);
+  /* USER CODE BEGIN DMA1_Channel3_IRQn 1 */
+
+  /* USER CODE END DMA1_Channel3_IRQn 1 */
+}
+
+/**
   * @brief This function handles DMA1 channel4 global interrupt.
   */
 void DMA1_Channel4_IRQHandler(void)
@@ -235,20 +263,6 @@ void DMA1_Channel5_IRQHandler(void)
 }
 
 /**
-  * @brief This function handles DMA1 channel6 global interrupt.
-  */
-void DMA1_Channel6_IRQHandler(void)
-{
-  /* USER CODE BEGIN DMA1_Channel6_IRQn 0 */
-
-  /* USER CODE END DMA1_Channel6_IRQn 0 */
-  HAL_DMA_IRQHandler(&hdma_usart2_rx);
-  /* USER CODE BEGIN DMA1_Channel6_IRQn 1 */
-
-  /* USER CODE END DMA1_Channel6_IRQn 1 */
-}
-
-/**
   * @brief This function handles TIM1 update interrupt.
   */
 void TIM1_UP_IRQHandler(void)
@@ -259,11 +273,13 @@ void TIM1_UP_IRQHandler(void)
   HAL_TIM_IRQHandler(&htim1);
   /* USER CODE BEGIN TIM1_UP_IRQn 1 */
   {
-      static uint8_t tx_cnt = 0;
-      if (++tx_cnt >= 5) {
+      static uint16_t tx_cnt = 0;
+      if (++tx_cnt >= 200) {   /* every 2s */
           tx_cnt = 0;
-          vofa_printf("%.1f,%.1f,%.1f,%.1f,%.1f\n",
-              car.target_rpm,
+          vofa_printf("%u,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f\n",
+              vofa_rx_idx,
+              car.target_vx, car.target_wz,
+              car.target_rpm_l, car.target_rpm_r,
               (float)car.actual_rf, (float)car.actual_rr,
               (float)car.actual_lf, (float)car.actual_lr);
       }
@@ -286,31 +302,31 @@ void USART1_IRQHandler(void)
 }
 
 /**
-  * @brief This function handles USART2 global interrupt.
-  */
-void USART2_IRQHandler(void)
-{
-  /* USER CODE BEGIN USART2_IRQn 0 */
-  // JY91 gyroscope removed — USART2 IDLE handling disabled
-  // if (__HAL_UART_GET_FLAG(&huart2, UART_FLAG_IDLE))
-  // {
-  //     __HAL_UART_CLEAR_IDLEFLAG(&huart2);
-  //     jy91_idle_callback();
-  // }
-  /* USER CODE END USART2_IRQn 0 */
-  HAL_UART_IRQHandler(&huart2);
-  /* USER CODE BEGIN USART2_IRQn 1 */
-
-  /* USER CODE END USART2_IRQn 1 */
-}
-
-/**
   * @brief This function handles USART3 global interrupt.
   */
 void USART3_IRQHandler(void)
 {
   /* USER CODE BEGIN USART3_IRQn 0 */
-
+  /*
+   * RXNEIE is enabled in vofa_init(). Each received byte triggers this ISR.
+   * Reading DR clears RXNE (and ORE if present). ORE+RXNE must be handled
+   * with a SINGLE DR read — reading DR for ORE then DR again for RXNE would
+   * consume the real byte as garbage, then read 0x00. So: check both flags,
+   * read DR once, process the byte. Tail-chaining re-enters ISR if more
+   * bytes are pending (Cortex-M3 at same NVIC priority, no nesting).
+   */
+  if (huart3.Instance->SR & (USART_SR_ORE | USART_SR_RXNE))
+  {
+      uint8_t byte = (uint8_t)(huart3.Instance->DR & 0xFF);
+      if (byte != '\r' && byte != '\n')
+      {
+          vofa_rx_buf[vofa_rx_idx] = byte;
+          vofa_rx_idx++;
+          if (vofa_rx_idx >= 200) vofa_rx_idx = 0;
+          if (byte == '!') vofa_cmd_ready = 1;
+      }
+      return;
+  }
   /* USER CODE END USART3_IRQn 0 */
   HAL_UART_IRQHandler(&huart3);
   /* USER CODE BEGIN USART3_IRQn 1 */

@@ -39,11 +39,10 @@
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 // motor control parameters
-#define CAR_TARGET_RPM             0.0f
 #define CAR_CONTROL_PERIOD_MS      5
 #define CAR_DT_MIN                 0.01f
 #define CAR_DT_DEFAULT             0.2f
-#define CAR_INIT_DELAY_MS          200
+#define CAR_INIT_DELAY_MS          500
 // pid parameters - shared limits
 #define CAR_PID_INTEGRAL_LIMIT     500.0f
 #define CAR_PID_OUTPUT_LIMIT       3000.0f
@@ -62,6 +61,12 @@
 #define CAR_PID_LR_KP              1.09f
 #define CAR_PID_LR_KI              0.95f
 #define CAR_PID_LR_KD              0.01f
+// kinematics parameters — computed from real measurements
+// r = 0.25m (wheel diameter 50cm),  d = 1.6m (track width 160cm)
+// K_V = 60/(2*pi*r)   = 60/(2*pi*0.25) = 38.2   maps m/s → RPM
+// K_W = 60*d/(4*pi*r) = 60*1.6/(4*pi*0.25) = 30.6  maps rad/s → RPM diff
+#define CAR_KIN_KV_DEFAULT          38.2f
+#define CAR_KIN_KW_DEFAULT          30.6f
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -120,7 +125,6 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_USART1_UART_Init();
-  MX_USART2_UART_Init();
   MX_USART3_UART_Init();
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
@@ -186,6 +190,31 @@ void SystemClock_Config(void)
 static void car_init(car_control_t *car)
 {
     motor_init();
+
+    /* startup: verify both drivers are fault-free and in speed mode.
+     * MXES drivers may latch faults during power-up if configured too early.
+     * Read fault → reset → verify → retry. */
+    {
+        uint8_t addrs[2] = { DRIVER_ADDR_RIGHT, DRIVER_ADDR_LEFT };
+        for (int d = 0; d < 2; d++) {
+            uint8_t addr = addrs[d];
+            uint16_t fault;
+
+            for (int attempt = 0; attempt < 5; attempt++) {
+                /* read fault code */
+                if (!motor_get_fault_code(addr, &fault)) {
+                    HAL_Delay(100);  /* modbus failed → wait, retry */
+                    continue;
+                }
+                if (fault == 0) break;  /* clean */
+
+                /* fault non-zero → reset */
+                motor_reset_fault(addr);
+                HAL_Delay(100);  /* let driver settle after reset */
+            }
+        }
+    }
+
 //    jy91_init(&jy91);
 
     pid_init(&car->pid_rf, CAR_PID_RF_KP, CAR_PID_RF_KI, CAR_PID_RF_KD,
@@ -201,13 +230,34 @@ static void car_init(car_control_t *car)
              CAR_PID_INTEGRAL_LIMIT, CAR_PID_OUTPUT_LIMIT,
              CAR_PID_OUTPUT_LIMIT_NEG, CAR_PID_ERROR_THRESHOLD);
 
-    car->target_rpm = CAR_TARGET_RPM;
+    car->target_vx = 0.0f;
+    car->target_vy = 0.0f;
+    car->target_wz = 0.0f;
+    car->target_rpm_l = 0.0f;
+    car->target_rpm_r = 0.0f;
+    car->kin_kv = CAR_KIN_KV_DEFAULT;
+    car->kin_kw = CAR_KIN_KW_DEFAULT;
     car->last_loop_tick = HAL_GetTick();
 
     pid_controller_t *pid_list[4] = {
         &car->pid_rf, &car->pid_rr, &car->pid_lf, &car->pid_lr
     };
-    vofa_init(&vofa, pid_list, 4, &car->target_rpm);
+    vofa_init(&vofa, pid_list, 4, &car->target_rpm_l, &car->target_rpm_r,
+              &car->kin_kv, &car->kin_kw);
+}
+
+/*
+ * Convert PC speed commands (vx m/s, wz rad/s) to left/right RPM targets.
+ * Uses tunable gains — no physical measurement of track width or wheel radius.
+ *   rpm_left  = K_V * vx - K_W * wz
+ *   rpm_right = K_V * vx + K_W * wz
+ */
+static void car_kinematics_update(car_control_t *car)
+{
+    float rpm_forward = car->kin_kv * car->target_vx;
+    float rpm_diff    = car->kin_kw * car->target_wz;
+    car->target_rpm_l = rpm_forward - rpm_diff;
+    car->target_rpm_r = rpm_forward + rpm_diff;
 }
 
 /*
@@ -222,6 +272,28 @@ static void car_control_loop(car_control_t *car)
     static uint32_t left_last_tick = 0;
 
     vofa_poll(&vofa);
+
+    uint8_t got_cmd = vofa_has_speed_cmd();
+    if (got_cmd)
+    {
+        vofa_get_speed_cmd(&car->target_vx, &car->target_vy, &car->target_wz);
+        pid_reset(&car->pid_rf);
+        pid_reset(&car->pid_rr);
+        pid_reset(&car->pid_lf);
+        pid_reset(&car->pid_lr);
+        vofa_clear_speed_cmd();
+    }
+
+    /* Always sync target_rpm from current vx/wz (two multiplies, essentially free).
+     * This also covers manual assignment of target_vx/wz for testing. */
+    car_kinematics_update(car);
+
+    if (got_cmd)
+    {
+        vofa_printf("OK vx=%.1f wz=%.1f L=%.1f R=%.1f\n",
+            car->target_vx, car->target_wz,
+            car->target_rpm_l, car->target_rpm_r);
+    }
 
     switch (phase)
     {
@@ -239,8 +311,11 @@ static void car_control_loop(car_control_t *car)
             }
             if (car->encoder_ok_l)
             {
-                float tgt_lf = car->target_rpm;
-                float tgt_lr = car->target_rpm;
+                /* negate left-side actual: motor positive ≠ physical forward */
+                car->actual_lf = -(car->actual_lf);
+                car->actual_lr = -(car->actual_lr);
+                float tgt_lf = car->target_rpm_l;
+                float tgt_lr = car->target_rpm_l;
                 float err_lf = tgt_lf - (float)car->actual_lf;
                 float err_lr = tgt_lr - (float)car->actual_lr;
                 float out_lf = pid_compute(&car->pid_lf, 0.0f, -err_lf, left_dt);
@@ -251,7 +326,10 @@ static void car_control_loop(car_control_t *car)
             break;
         }
         case 1: /* write left */
-            motor_set_speed_both(DRIVER_ADDR_LEFT, car->cmd_lf, car->cmd_lr);
+            /* negate left-side cmd: motor positive ≠ physical forward */
+            if (!motor_set_speed_both(DRIVER_ADDR_LEFT, -car->cmd_lf, -car->cmd_lr)) {
+                motor_reset_fault(DRIVER_ADDR_LEFT);
+            }
             break;
         case 2: /* read right + compute right PIDs */
         {
@@ -270,8 +348,8 @@ static void car_control_loop(car_control_t *car)
                 /* negate right-side actual: motor positive ≠ physical forward */
                 car->actual_rf = -(car->actual_rf);
                 car->actual_rr = -(car->actual_rr);
-                float tgt_rf = car->target_rpm;
-                float tgt_rr = car->target_rpm;
+                float tgt_rf = car->target_rpm_r;
+                float tgt_rr = car->target_rpm_r;
                 float err_rf = tgt_rf - (float)car->actual_rf;
                 float err_rr = tgt_rr - (float)car->actual_rr;
                 float out_rf = pid_compute(&car->pid_rf, 0.0f, -err_rf, right_dt);

@@ -79,10 +79,7 @@ void motor_init(void)
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if (huart->Instance == USART3)
-    {
-        vofa_rx_isr();
-        return;
-    }
+        return;  /* vofa uses polling RXNE, not HAL IT */
 
     if (huart->Instance != USART1)
         return;
@@ -168,16 +165,18 @@ static uint8_t modbus_send_frame(uint8_t *frame, uint16_t len)
         return 0;
     }
 
-    /* wait for DMA transfer + UART TC (last byte shifted out) */
+    /* wait for DMA TC + UART TC (last byte physically out of shift register) */
     {
         uint32_t start = HAL_GetTick();
-        while (!modbus_tx_done && (HAL_GetTick() - start < UART_TIMEOUT_MS)) { }
-        if (!modbus_tx_done)
+        /* step 1: wait for DMA transfer complete (all bytes written to DR) */
+        while (!modbus_tx_done && (HAL_GetTick() - start < 10)) { }
+        /* step 2: wait for UART TC (shift register empty) — critical for RS485 timing */
+        while (!__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC))
         {
-            HAL_UART_AbortTransmit(&huart1);
-            modbus_rx_armed = 1;
-            return 0;
+            if (HAL_GetTick() - start > 15) break;
         }
+        __HAL_UART_CLEAR_FLAG(&huart1, UART_FLAG_TC);
+        if (!modbus_tx_done) { HAL_UART_AbortTransmit(&huart1); modbus_rx_armed = 1; return 0; }
     }
 
     /* RS485 bus turnaround: allow transceiver to switch TX→RX */
@@ -198,8 +197,7 @@ static uint8_t modbus_receive_response(uint8_t *resp, uint16_t *resp_len, uint16
 {
     uint32_t start_tick = HAL_GetTick();
 
-
-	while ((HAL_GetTick() - start_tick) < timeout_ms)
+    while ((HAL_GetTick() - start_tick) < timeout_ms)
     {
         if (modbus_rx_done)
         {
@@ -230,13 +228,19 @@ static uint8_t modbus_receive_response(uint8_t *resp, uint16_t *resp_len, uint16
                     return 1;
                 }
                 motor_rx_crc_err_cnt++;
+                __disable_irq();
                 modbus_rx_done = 0;
+                modbus_rx_idx = 0;
+                __enable_irq();
                 return 0;
             }
         }
     }
 
+    __disable_irq();
     modbus_rx_done = 0;
+    modbus_rx_idx = 0;
+    __enable_irq();
     motor_rx_timeout_cnt++;
     return 0;
 }
@@ -319,6 +323,40 @@ uint8_t motor_get_fault_code(uint8_t addr, uint16_t *fault_code)
 }
 
 /*
+ * Attempt to clear driver fault by toggling the enable bit.
+ * MXES drivers latch faults; this disable→delay→re-enable sequence
+ * is the software equivalent of a power cycle.
+ * Returns 1 if the re-enable modbus write succeeded.
+ */
+uint8_t motor_reset_fault(uint8_t addr)
+{
+    uint16_t regs[REG_COUNT_CTRL];
+
+    /* step 1: disable both axes (keep speed mode) */
+    regs[0] = (AXIS2_MODE_SPEED << 8) | AXIS1_MODE_SPEED; /* enables = 0 */
+    regs[1] = 0; regs[2] = 0;
+    regs[3] = DRIVER_DEFAULT_ACC; regs[4] = DRIVER_DEFAULT_ACC;
+    regs[5] = DRIVER_DEFAULT_KP; regs[6] = DRIVER_DEFAULT_KP;
+    regs[7] = DRIVER_DEFAULT_KI; regs[8] = DRIVER_DEFAULT_KI;
+    modbus_write_multiple_registers(addr, REG_MODE_EN, REG_COUNT_CTRL, regs);
+
+    /* Wait for driver to process disable — MXES needs ~50ms to clear latched faults */
+    HAL_Delay(50);
+
+    /* step 2: re-enable both axes */
+    return motor_speed_mode_set(addr, 0, 0, DRIVER_DEFAULT_ACC, DRIVER_DEFAULT_ACC, 1, 1);
+}
+
+/*
+ * Read the mode/enable register (0x0000) to verify driver configuration.
+ * Returns 1 on success, and the raw register value via *mode_reg.
+ */
+uint8_t motor_read_mode(uint8_t addr, uint16_t *mode_reg)
+{
+    return modbus_read_registers(addr, REG_MODE_EN, 1, mode_reg);
+}
+
+/*
  * Configure full speed-mode parameters (9 registers) via modbus write.
  * Registers: mode_enable, speed2, speed1, acc2, acc1, kp2, kp1, ki2, ki1
  */
@@ -398,57 +436,62 @@ void motor_set_speed2(uint8_t addr, int16_t rpm)
 }
 
 /*
- * Set both axis speeds with automatic first-time enable + retry mechanism.
- * On first call per driver: writes speed mode config (up to 3 retries, 10ms apart).
- * Each speed write: up to 3 retries, 5ms apart.
- * This retry logic is a verified fix for rs485 transient failures — do not remove.
+ * Set both axis speeds with automatic enable check + retry mechanism.
+ * Every 500ms re-checks that the driver is still in speed mode.
+ * Returns: 1 = write succeeded (ACK received), 0 = write failed after retries
  */
-void motor_set_speed_both(uint8_t addr, int16_t speed1, int16_t speed2)
+uint8_t motor_set_speed_both(uint8_t addr, int16_t speed1, int16_t speed2)
 {
-    static uint8_t enabled_r = 0;
-    static uint8_t enabled_l = 0;
+    static uint32_t last_enable_tick_r = 0;
+    static uint32_t last_enable_tick_l = 0;
+    static uint8_t  first_enable_r = 0;
+    static uint8_t  first_enable_l = 0;
     static uint16_t last_acc = DRIVER_DEFAULT_ACC;
 
+    uint32_t *last_tick;
+    uint8_t  *first_done;
+    uint32_t now = HAL_GetTick();
+
     if (addr == DRIVER_ADDR_LEFT) {
-        if (!enabled_l) {
-            /* retry enable up to DRIVER_RETRY_MAX times */
-            for (int retry = 0; retry < DRIVER_RETRY_MAX; retry++) {
-                if (motor_speed_mode_set(addr, 0, 0, DRIVER_DEFAULT_ACC, DRIVER_DEFAULT_ACC, 1, 1)) {
-                    enabled_l = 1;
-                    break;
-                }
-                HAL_Delay(DRIVER_ENABLE_RETRY_DELAY_MS);
-            }
-        }
+        last_tick  = &last_enable_tick_l;
+        first_done = &first_enable_l;
     } else {
-        if (!enabled_r) {
-            for (int retry = 0; retry < DRIVER_RETRY_MAX; retry++) {
-                if (motor_speed_mode_set(addr, 0, 0, DRIVER_DEFAULT_ACC, DRIVER_DEFAULT_ACC, 1, 1)) {
-                    enabled_r = 1;
-                    break;
-                }
-                HAL_Delay(DRIVER_ENABLE_RETRY_DELAY_MS);
-            }
-        }
+        last_tick  = &last_enable_tick_r;
+        first_done = &first_enable_r;
     }
 
+    /* Force enable on first call, then re-verify every 500ms */
+    if (!(*first_done) || (now - *last_tick >= 500))
+    {
+        for (int retry = 0; retry < DRIVER_RETRY_MAX; retry++)
+        {
+            if (motor_speed_mode_set(addr, 0, 0, DRIVER_DEFAULT_ACC, DRIVER_DEFAULT_ACC, 1, 1))
+                break;
+            HAL_Delay(DRIVER_ENABLE_RETRY_DELAY_MS);
+        }
+        *last_tick = now;
+        *first_done = 1;
+    }
+
+    /* Write all 9 control registers every time — MXES driver requires
+     * the mode/enable byte alongside speed values to stay in speed mode. */
     uint16_t regs[REG_COUNT_CTRL];
-    regs[0] = 0x4141;
-    regs[1] = speed2;
-    regs[2] = speed1;
-    regs[3] = last_acc;
-    regs[4] = last_acc;
+    regs[0] = 0x4141;          /* speed mode + both axes enabled */
+    regs[1] = speed2;          /* REG_SPD_TQ_AXIS2 */
+    regs[2] = speed1;          /* REG_SPD_TQ_AXIS1 */
+    regs[3] = last_acc;        /* ACC AXIS2 */
+    regs[4] = last_acc;        /* ACC AXIS1 */
     regs[5] = DRIVER_DEFAULT_KP;
     regs[6] = DRIVER_DEFAULT_KP;
     regs[7] = DRIVER_DEFAULT_KI;
     regs[8] = DRIVER_DEFAULT_KI;
 
-    /* retry speed write up to DRIVER_RETRY_MAX times */
     for (int retry = 0; retry < DRIVER_RETRY_MAX; retry++) {
         if (modbus_write_multiple_registers(addr, REG_MODE_EN, REG_COUNT_CTRL, regs))
-            break;
+            return 1;
         HAL_Delay(DRIVER_SPEED_RETRY_DELAY_MS);
     }
+    return 0;
 }
 
 /*
