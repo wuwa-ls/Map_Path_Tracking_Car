@@ -1,0 +1,248 @@
+[2026-06-24 18:37:37.490] [INFO] [SYSTEM] ═══════════════════════════════════════
+[2026-06-24 18:37:37.490] [INFO] [SYSTEM] 程序启动 — 2026-06-24 18:37:37
+[2026-06-24 18:37:37.490] [INFO] [SYSTEM] 日志文件: E:\tare\Trae_project\Map_Path_Tracking_Car\debug_logs\RTK——车_20260624_183737.log
+[2026-06-24 18:37:37.902] [INFO] [STDOUT] [RTK——车.py:868 main()] ============================================================
+[2026-06-24 18:37:37.902] [INFO] [STDOUT] [RTK——车.py:869 main()]   RTK——车  v1.0  —  RTK定位导航与循迹控制
+[2026-06-24 18:37:37.903] [INFO] [STDOUT] [RTK——车.py:870 main()] ============================================================
+[2026-06-24 18:37:37.904] [INFO] [STDOUT] [RTK——车.py:871 main()]   MQTT: broker.emqx.io:1883
+[2026-06-24 18:37:37.904] [INFO] [STDOUT] [RTK——车.py:872 main()]   移动站 IMEI: 864865086384832
+[2026-06-24 18:37:37.905] [INFO] [STDOUT] [RTK——车.py:873 main()]   小车串口: COM6 115200bps
+[2026-06-24 18:37:37.905] [INFO] [STDOUT] [RTK——车.py:874 main()]   期望速度: 1.0 m/s
+[2026-06-24 18:37:37.905] [INFO] [STDOUT] [RTK——车.py:875 main()]   航向辅助: 启用 Kp=5.0
+[2026-06-24 18:37:37.905] [INFO] [STDOUT] [RTK——车.py:876 main()]   控制周期: 0.1s
+[2026-06-24 18:37:37.906] [INFO] [STDOUT] [RTK——车.py:877 main()] ============================================================
+[2026-06-24 18:37:37.906] [INFO] [STDOUT] [RTK——车.py:594 init_robot_serial()]   小车串口失败: could not open port 'COM6': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)
+[2026-06-24 18:37:37.906] [INFO] [STDOUT] [RTK——车.py:595 init_robot_serial()]   (将仅显示速度指令, 不实际发送)
+[2026-06-24 18:37:37.907] [INFO] [STDOUT] [RTK——车.py:894 main()] 加载轨迹: e:\tare\Trae_project\Map_Path_Tracking_Car\定位数据解析\trajectories\小车轨迹.csv
+[2026-06-24 18:37:37.908] [INFO] [STDOUT] [RTK——车.py:341 load_trajectory()]   轨迹加载: 8 个路点
+[2026-06-24 18:37:37.908] [INFO] [STDOUT] [RTK——车.py:351 load_trajectory()]     点0: (0.0, 0.0)
+[2026-06-24 18:37:37.909] [INFO] [STDOUT] [RTK——车.py:351 load_trajectory()]     点1: (0.2, 2.0)
+[2026-06-24 18:37:37.909] [INFO] [STDOUT] [RTK——车.py:351 load_trajectory()]     点2: (0.4, 4.0)
+[2026-06-24 18:37:37.910] [INFO] [STDOUT] [RTK——车.py:353 load_trajectory()]     ...
+[2026-06-24 18:37:37.910] [INFO] [STDOUT] [RTK——车.py:355 load_trajectory()]     点6: (6.1, 5.7)
+[2026-06-24 18:37:37.911] [INFO] [STDOUT] [RTK——车.py:355 load_trajectory()]     点7: (5.9, 3.7)
+[2026-06-24 18:37:39.678] [INFO] [STDOUT] [RTK——车.py:795 init_live_plot()]   [plot] live map ready
+[2026-06-24 18:37:39.679] [INFO] [STDOUT] [RTK——车.py:915 main()] 连接 MQTT: broker.emqx.io:1883 ...
+[2026-06-24 18:37:40.021] [INFO] [STDOUT] [RTK——车.py:945 main()] 等待 RTK 数据...
+[2026-06-24 18:37:42.002] [INFO] [STDOUT] [RTK——车.py:628 on_connect()]   MQTT 已连接
+[2026-06-24 18:37:42.003] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: /device/864865086384832/upload
+[2026-06-24 18:37:42.004] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: device/864865086384832/upload
+[2026-06-24 18:37:42.005] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: /wit/rtk/864865086384832
+[2026-06-24 18:37:42.006] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: wit/rtk/864865086384832
+[2026-06-24 18:37:44.117] [INFO] [STDOUT] [RTK——车.py:275 convert_to_local()]   坐标原点: E=255478.1  N=3405129.7  Alt=419.9
+[2026-06-24 18:37:44.142] [INFO] [STDOUT] [RTK——车.py:960 main()]   RTK 定位已就绪，等待航向...
+[2026-06-24 18:37:44.143] [INFO] [STDOUT] [RTK——车.py:963 main()] ============================================================
+[2026-06-24 18:37:44.143] [INFO] [STDOUT] [RTK——车.py:964 main()]   进入主循环 — 获得 RTK 固定解后自动启动循迹
+[2026-06-24 18:37:44.144] [INFO] [STDOUT] [RTK——车.py:965 main()]   按 Ctrl+C 退出
+[2026-06-24 18:37:44.145] [INFO] [STDOUT] [RTK——车.py:966 main()] ============================================================
+[2026-06-24 18:37:44.146] [INFO] [STDOUT] [RTK——车.py:998 main()] ==================================================
+[2026-06-24 18:37:44.146] [INFO] [STDOUT] [RTK——车.py:999 main()]   自动启动循迹模式 (相对坐标系)
+[2026-06-24 18:37:44.147] [INFO] [STDOUT] [RTK——车.py:1000 main()] ==================================================
+[2026-06-24 18:37:44.147] [INFO] [STDOUT] [RTK——车.py:1012 main()]   GPS起点: (0.24, 0.00)m (局部)
+[2026-06-24 18:37:44.148] [INFO] [STDOUT] [RTK——车.py:1013 main()]   首路点: (0.0, 0.0) (相对, 即起点)
+[2026-06-24 18:37:44.251] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 航向=86°→6° err=-80° 减速→15% (前方82°弯) vx=0.15 wz=+0.53 [仅显示]
+[2026-06-24 18:37:44.421] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 航向=86°→6° err=-80° 减速→15% (前方82°弯) vx=0.15 wz=+1.37 [仅显示]
+[2026-06-24 18:37:44.571] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 航向=86°→6° err=-80° 减速→15% (前方82°弯) vx=0.15 wz=+2.13 [仅显示]
+[2026-06-24 18:37:44.717] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 航向=86°→6° err=-80° 减速→15% (前方82°弯) vx=0.15 wz=+2.50 [仅显示]
+[2026-06-24 18:37:44.864] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 航向=86°→6° err=-80° 减速→15% (前方82°弯) vx=0.15 wz=+2.50 [仅显示]
+[2026-06-24 18:37:45.009] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 航向=86°→6° err=-80° 减速→15% (前方82°弯) vx=0.15 wz=+2.50 [仅显示]
+[2026-06-24 18:37:45.157] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.31m 航向=87°→-3° err=-90° 减速→15% (前方82°弯) vx=0.15 wz=+2.59 [仅显示]
+[2026-06-24 18:37:45.307] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.31m 航向=87°→-3° err=-90° 减速→15% (前方82°弯) vx=0.15 wz=+2.59 [仅显示]
+[2026-06-24 18:37:45.454] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.31m 航向=87°→-3° err=-90° 减速→15% (前方82°弯) vx=0.15 wz=+2.59 [仅显示]
+[2026-06-24 18:37:45.600] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.31m 航向=87°→-3° err=-90° 减速→15% (前方82°弯) vx=0.15 wz=+2.59 [仅显示]
+[2026-06-24 18:37:45.745] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.31m 航向=87°→-3° err=-90° 减速→15% (前方82°弯) vx=0.15 wz=+2.59 [仅显示]
+[2026-06-24 18:37:45.897] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.31m 航向=87°→-3° err=-90° 减速→15% (前方82°弯) vx=0.15 wz=+2.59 [仅显示]
+[2026-06-24 18:37:46.044] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:46.194] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:46.342] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:46.488] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:46.636] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:46.787] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:46.940] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:47.088] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:47.241] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.0m 横偏=+0.62m 航向=87°→-12° err=-99° 减速→15% (前方82°弯) vx=0.15 wz=+2.69 [仅显示]
+[2026-06-24 18:37:47.388] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.1m 横偏=+0.93m 航向=87°→-21° err=-108° 减速→15% (前方82°弯) vx=0.15 wz=+2.78 [仅显示]
+[2026-06-24 18:37:47.535] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.1m 横偏=+0.93m 航向=87°→-21° err=-108° 减速→15% (前方82°弯) vx=0.15 wz=+2.78 [仅显示]
+[2026-06-24 18:37:47.680] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.1m 横偏=+0.93m 航向=87°→-21° err=-108° 减速→15% (前方82°弯) vx=0.15 wz=+2.78 [仅显示]
+[2026-06-24 18:37:47.826] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.1m 横偏=+0.93m 航向=87°→-21° err=-108° 减速→15% (前方82°弯) vx=0.15 wz=+2.78 [仅显示]
+[2026-06-24 18:37:47.977] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:48.127] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:48.272] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:48.417] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:48.564] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:48.710] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:48.857] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.006] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.155] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.303] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.449] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.601] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.747] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:49.898] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:50.047] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:50.193] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:50.338] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:50.482] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:50.629] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.2m 横偏=+1.27m 航向=86°→-29° err=-115° 减速→15% (前方82°弯) vx=0.15 wz=+2.88 [仅显示]
+[2026-06-24 18:37:50.776] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:50.924] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.071] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.217] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.361] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.507] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.655] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.802] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.4m 横偏=+1.61m 航向=86°→-36° err=-122° 减速→15% (前方82°弯) vx=0.15 wz=+2.98 [仅显示]
+[2026-06-24 18:37:51.949] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.101] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.246] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.390] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.538] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.684] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.830] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:52.976] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:53.122] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:53.270] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:53.414] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:53.558] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.6m 横偏=+1.94m 航向=86°→-43° err=-128° 减速→15% (前方82°弯) vx=0.15 wz=+3.08 [仅显示]
+[2026-06-24 18:37:53.704] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.08m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:53.851] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.08m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.000] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.147] [INFO] [STDOUT] [RTK——车.py:987 main()] [状态] 循迹 | 定位:RTK固定(Q=4) 卫星:23 | 航向:86.3° ✓(GNHPR) | MQTT:✓
+[2026-06-24 18:37:54.148] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.295] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.451] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.608] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.756] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:54.924] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:55.092] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:55.254] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:55.415] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:55.572] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:55.725] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:55.872] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:56.081] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:56.257] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:56.502] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:56.698] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:56.872] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:57.039] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:57.207] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:57.361] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:57.521] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:57.682] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:57.850] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:58.017] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:58.207] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:58.363] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:58.424] [ERROR] [STDERR] [_backend_tk.py:473 flush_events()] Exception in Tkinter callback
+[2026-06-24 18:37:58.521] [ERROR] [STDERR] [traceback.py:1469 print()] Traceback (most recent call last):
+[2026-06-24 18:37:58.527] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\tkinter\__init__.py", line 2079, in __call__
+[2026-06-24 18:37:58.528] [ERROR] [STDERR] [traceback.py:1469 print()]     return self.func(*args)
+[2026-06-24 18:37:58.528] [ERROR] [STDERR] [traceback.py:1469 print()]            ~~~~~~~~~^^^^^^^
+[2026-06-24 18:37:58.529] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\tkinter\__init__.py", line 862, in callit
+[2026-06-24 18:37:58.530] [ERROR] [STDERR] [traceback.py:1469 print()]     func(*args)
+[2026-06-24 18:37:58.531] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~^^^^^^^
+[2026-06-24 18:37:58.531] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\backends\_backend_tk.py", line 312, in idle_draw
+[2026-06-24 18:37:58.532] [ERROR] [STDERR] [traceback.py:1469 print()]     self.draw()
+[2026-06-24 18:37:58.533] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~~~~^^
+[2026-06-24 18:37:58.533] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\backends\backend_tkagg.py", line 10, in draw
+[2026-06-24 18:37:58.534] [ERROR] [STDERR] [traceback.py:1469 print()]     super().draw()
+[2026-06-24 18:37:58.534] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~~~~~~~^^
+[2026-06-24 18:37:58.535] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\backends\backend_agg.py", line 438, in draw
+[2026-06-24 18:37:58.536] [ERROR] [STDERR] [traceback.py:1469 print()]     self.figure.draw(self.renderer)
+[2026-06-24 18:37:58.536] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+[2026-06-24 18:37:58.537] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\artist.py", line 94, in draw_wrapper
+[2026-06-24 18:37:58.537] [ERROR] [STDERR] [traceback.py:1469 print()]     result = draw(artist, renderer, *args, **kwargs)
+[2026-06-24 18:37:58.538] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\artist.py", line 71, in draw_wrapper
+[2026-06-24 18:37:58.538] [ERROR] [STDERR] [traceback.py:1469 print()]     return draw(artist, renderer)
+[2026-06-24 18:37:58.539] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\figure.py", line 3282, in draw
+[2026-06-24 18:37:58.540] [ERROR] [STDERR] [traceback.py:1469 print()]     mimage._draw_list_compositing_images(
+[2026-06-24 18:37:58.540] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[2026-06-24 18:37:58.541] [ERROR] [STDERR] [traceback.py:1469 print()]         renderer, self, artists, self.suppressComposite)
+[2026-06-24 18:37:58.542] [ERROR] [STDERR] [traceback.py:1469 print()]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-06-24 18:37:58.543] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\image.py", line 133, in _draw_list_compositing_images
+[2026-06-24 18:37:58.544] [ERROR] [STDERR] [traceback.py:1469 print()]     a.draw(renderer)
+[2026-06-24 18:37:58.545] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~^^^^^^^^^^
+[2026-06-24 18:37:58.546] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\artist.py", line 71, in draw_wrapper
+[2026-06-24 18:37:58.547] [ERROR] [STDERR] [traceback.py:1469 print()]     return draw(artist, renderer)
+[2026-06-24 18:37:58.548] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\axes\_base.py", line 3350, in draw
+[2026-06-24 18:37:58.548] [ERROR] [STDERR] [traceback.py:1469 print()]     mimage._draw_list_compositing_images(
+[2026-06-24 18:37:58.549] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[2026-06-24 18:37:58.549] [ERROR] [STDERR] [traceback.py:1469 print()]         renderer, self, artists, self.get_figure(root=True).suppressComposite)
+[2026-06-24 18:37:58.550] [ERROR] [STDERR] [traceback.py:1469 print()]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-06-24 18:37:58.551] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\image.py", line 133, in _draw_list_compositing_images
+[2026-06-24 18:37:58.551] [ERROR] [STDERR] [traceback.py:1469 print()]     a.draw(renderer)
+[2026-06-24 18:37:58.552] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~^^^^^^^^^^
+[2026-06-24 18:37:58.553] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\artist.py", line 71, in draw_wrapper
+[2026-06-24 18:37:58.553] [ERROR] [STDERR] [traceback.py:1469 print()]     return draw(artist, renderer)
+[2026-06-24 18:37:58.554] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\axis.py", line 1487, in draw
+[2026-06-24 18:37:58.554] [ERROR] [STDERR] [traceback.py:1469 print()]     self._update_offset_text_position(tlb1, tlb2)
+[2026-06-24 18:37:58.555] [ERROR] [STDERR] [traceback.py:1469 print()]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+[2026-06-24 18:37:58.556] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\axis.py", line 2643, in _update_offset_text_position
+[2026-06-24 18:37:58.556] [ERROR] [STDERR] [traceback.py:1469 print()]     bbox = mtransforms.Bbox.union(bboxes)
+[2026-06-24 18:37:58.558] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\transforms.py", line 673, in union
+[2026-06-24 18:37:58.559] [ERROR] [STDERR] [traceback.py:1469 print()]     y1 = np.max([bbox.ymax for bbox in bboxes])
+[2026-06-24 18:37:58.560] [ERROR] [STDERR] [traceback.py:1469 print()]                  ^^^^^^^^^
+[2026-06-24 18:37:58.563] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\matplotlib\transforms.py", line 315, in ymax
+[2026-06-24 18:37:58.565] [ERROR] [STDERR] [traceback.py:1469 print()]     return np.max(self.get_points()[:, 1])
+[2026-06-24 18:37:58.568] [ERROR] [STDERR] [traceback.py:1469 print()]            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-06-24 18:37:58.569] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\fromnumeric.py", line 3123, in max
+[2026-06-24 18:37:58.570] [ERROR] [STDERR] [traceback.py:1469 print()]     return _wrapreduction(a, np.maximum, 'max', axis, None, out,
+[2026-06-24 18:37:58.570] [ERROR] [STDERR] [traceback.py:1469 print()]                           keepdims=keepdims, initial=initial, where=where)
+[2026-06-24 18:37:58.571] [ERROR] [STDERR] [traceback.py:1469 print()]   File "C:\Users\75637\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\_core\fromnumeric.py", line 83, in _wrapreduction
+[2026-06-24 18:37:58.572] [ERROR] [STDERR] [traceback.py:1469 print()]     return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+[2026-06-24 18:37:58.572] [ERROR] [STDERR] [traceback.py:1469 print()]            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-06-24 18:37:58.573] [ERROR] [STDERR] [traceback.py:1469 print()] KeyboardInterrupt
+[2026-06-24 18:37:58.585] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:58.735] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:58.895] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:59.073] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:59.242] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:59.431] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:59.652] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:37:59.828] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:00.004] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.06m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:00.247] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.06m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:00.413] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.06m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:00.583] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.06m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:00.757] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.06m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:00.933] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.06m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:01.089] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:01.246] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:01.407] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:01.557] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:01.712] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:01.863] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.015] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.164] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.314] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.463] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.781] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.888] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:02.995] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.101] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.207] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.313] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.419] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.524] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.630] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.737] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.842] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:03.949] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:04.056] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:04.153] [INFO] [STDOUT] [RTK——车.py:987 main()] [状态] 循迹 | 定位:RTK固定(Q=4) 卫星:24 | 航向:86.0° ✓(GNHPR) | MQTT:✓
+[2026-06-24 18:38:04.165] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:04.272] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:04.380] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:04.488] [INFO] [STDOUT] [RTK——车.py:1149 main()]   [循迹] 路点1/7 距=2.7m 横偏=+2.07m 航向=86°→-45° err=-131° 减速→15% (前方82°弯) vx=0.15 wz=+3.12 [仅显示]
+[2026-06-24 18:38:04.501] [INFO] [STDOUT] [RTK——车.py:1195 main()]   用户中断...
+[2026-06-24 18:38:04.940] [INFO] [STDOUT] [RTK——车.py:641 on_disconnect()]   MQTT 断开, 自动重连中...
+[2026-06-24 18:38:04.942] [INFO] [STDOUT] [RTK——车.py:1213 main()] 最终统计: GGA=22 HPR=22 HDT=0 错误=0
+[2026-06-24 18:38:04.942] [INFO] [STDOUT] [RTK——车.py:1214 main()] 程序已退出
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] ----- 运行统计 -----
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] 启动时间: 2026-06-24 18:37:37
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] 运行时长: 27.453 秒
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] 当前内存: 44341.8 KB
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] 内存峰值: 44433.5 KB
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] 程序结束 — 运行时长: 27.453 秒
+[2026-06-24 18:38:04.943] [INFO] [SYSTEM] ═══════════════════════════════════════

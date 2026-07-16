@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Cortex Debug",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/big_car/MDK-ARM/build/big_car/big_car.axf",
+            "request": "launch",
+            "type": "cortex-debug",
+            "runToEntryPoint": "main",
+            "servertype": "stlink",
+            "device": "STM32F103C8",
+            "serverpath": "C:\\Users\\75637\\.eide\\tools\\stlink_gdb_server\\bin\\ST-LINK_gdbserver.exe",
+            "serverArgs": [
+                "-cp", "C:\\Users\\75637\\.eide\\tools\\st_cube_programer\\bin",
+                "--swd",
+                "--halt"
+            ],
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            }
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+[2026-06-25 13:19:47.989] [INFO] [SYSTEM] ═══════════════════════════════════════
+[2026-06-25 13:19:47.990] [INFO] [SYSTEM] 程序启动 — 2026-06-25 13:19:47
+[2026-06-25 13:19:47.990] [INFO] [SYSTEM] 日志文件: E:\tare\Trae_project\Map_Path_Tracking_Car\debug_logs\RTK——车_20260625_131947.log
+[2026-06-25 13:19:50.650] [INFO] [STDOUT] [RTK——车.py:868 main()] ============================================================
+[2026-06-25 13:19:50.651] [INFO] [STDOUT] [RTK——车.py:869 main()]   RTK——车  v1.0  —  RTK定位导航与循迹控制
+[2026-06-25 13:19:50.651] [INFO] [STDOUT] [RTK——车.py:870 main()] ============================================================
+[2026-06-25 13:19:50.652] [INFO] [STDOUT] [RTK——车.py:871 main()]   MQTT: broker.emqx.io:1883
+[2026-06-25 13:19:50.652] [INFO] [STDOUT] [RTK——车.py:872 main()]   移动站 IMEI: 864865086384832
+[2026-06-25 13:19:50.652] [INFO] [STDOUT] [RTK——车.py:873 main()]   小车串口: COM6 115200bps
+[2026-06-25 13:19:50.653] [INFO] [STDOUT] [RTK——车.py:874 main()]   期望速度: 1.0 m/s
+[2026-06-25 13:19:50.653] [INFO] [STDOUT] [RTK——车.py:875 main()]   航向辅助: 启用 Kp=5.0
+[2026-06-25 13:19:50.653] [INFO] [STDOUT] [RTK——车.py:876 main()]   控制周期: 0.1s
+[2026-06-25 13:19:50.654] [INFO] [STDOUT] [RTK——车.py:877 main()] ============================================================
+[2026-06-25 13:19:50.654] [INFO] [STDOUT] [RTK——车.py:594 init_robot_serial()]   小车串口失败: could not open port 'COM6': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)
+[2026-06-25 13:19:50.655] [INFO] [STDOUT] [RTK——车.py:595 init_robot_serial()]   (将仅显示速度指令, 不实际发送)
+[2026-06-25 13:19:50.655] [INFO] [STDOUT] [RTK——车.py:894 main()] 加载轨迹: e:\tare\Trae_project\Map_Path_Tracking_Car\定位数据解析\trajectories\小车轨迹.csv
+[2026-06-25 13:19:50.670] [INFO] [STDOUT] [RTK——车.py:341 load_trajectory()]   轨迹加载: 8 个路点
+[2026-06-25 13:19:50.671] [INFO] [STDOUT] [RTK——车.py:351 load_trajectory()]     点0: (0.0, 0.0)
+[2026-06-25 13:19:50.671] [INFO] [STDOUT] [RTK——车.py:351 load_trajectory()]     点1: (0.2, 2.0)
+[2026-06-25 13:19:50.672] [INFO] [STDOUT] [RTK——车.py:351 load_trajectory()]     点2: (0.4, 4.0)
+[2026-06-25 13:19:50.672] [INFO] [STDOUT] [RTK——车.py:353 load_trajectory()]     ...
+[2026-06-25 13:19:50.673] [INFO] [STDOUT] [RTK——车.py:355 load_trajectory()]     点6: (6.1, 5.7)
+[2026-06-25 13:19:50.673] [INFO] [STDOUT] [RTK——车.py:355 load_trajectory()]     点7: (5.9, 3.7)
+[2026-06-25 13:19:55.254] [INFO] [STDOUT] [RTK——车.py:795 init_live_plot()]   [plot] live map ready
+[2026-06-25 13:19:55.255] [INFO] [STDOUT] [RTK——车.py:915 main()] 连接 MQTT: broker.emqx.io:1883 ...
+[2026-06-25 13:19:57.869] [INFO] [STDOUT] [RTK——车.py:945 main()] 等待 RTK 数据...
+[2026-06-25 13:19:58.149] [INFO] [STDOUT] [RTK——车.py:628 on_connect()]   MQTT 已连接
+[2026-06-25 13:19:58.150] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: /device/864865086384832/upload
+[2026-06-25 13:19:58.151] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: device/864865086384832/upload
+[2026-06-25 13:19:58.152] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: /wit/rtk/864865086384832
+[2026-06-25 13:19:58.152] [INFO] [STDOUT] [RTK——车.py:631 on_connect()]     订阅: wit/rtk/864865086384832
+[2026-06-25 13:19:59.440] [INFO] [STDOUT] [RTK——车.py:275 convert_to_local()]   坐标原点: E=255473.4  N=3405127.2  Alt=420.1
+[2026-06-25 13:19:59.476] [INFO] [STDOUT] [RTK——车.py:960 main()]   RTK 定位已就绪，等待航向...
+[2026-06-25 13:19:59.476] [INFO] [STDOUT] [RTK——车.py:963 main()] ============================================================
+[2026-06-25 13:19:59.477] [INFO] [STDOUT] [RTK——车.py:964 main()]   进入主循环 — 获得 RTK 固定解后自动启动循迹
+[2026-06-25 13:19:59.478] [INFO] [STDOUT] [RTK——车.py:965 main()]   按 Ctrl+C 退出
+[2026-06-25 13:19:59.478] [INFO] [STDOUT] [RTK——车.py:966 main()] ============================================================
+[2026-06-25 13:20:09.490] [INFO] [STDOUT] [RTK——车.py:987 main()] [状态] 待命 | 定位:差分(Q=2) 卫星:14 | 航向:0.0° ✗(无) | MQTT:✓
+[2026-06-25 13:20:19.498] [INFO] [STDOUT] [RTK——车.py:987 main()] [状态] 待命 | 定位:差分(Q=2) 卫星:17 | 航向:0.0° ✗(无) | MQTT:✓
+[2026-06-25 13:20:29.504] [INFO] [STDOUT] [RTK——车.py:987 main()] [状态] 待命 | 定位:差分(Q=2) 卫星:18 | 航向:0.0° ✗(无) | MQTT:✓
+[2026-06-25 13:20:39.505] [INFO] [STDOUT] [RTK——车.py:987 main()] [状态] 待命 | 定位:差分(Q=2) 卫星:18 | 航向:0.0° ✗(无) | MQTT:✓

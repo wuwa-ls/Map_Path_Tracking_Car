@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "../../../Arduino IDE/project/controller"
+		},
+		{
+			"name": "car",
+			"path": "C:/Users/75637/Documents/PlatformIO/Projects/car"
+		},
+		{
+			"name": "ESP32-car",
+			"path": "C:/Users/75637/Documents/PlatformIO/Projects/ESP32-car"
+		},
+		{
+			"name": "controller",
+			"path": "C:/Users/75637/Documents/PlatformIO/Projects/controller"
+		}
+	],
+	"settings": {}
+}

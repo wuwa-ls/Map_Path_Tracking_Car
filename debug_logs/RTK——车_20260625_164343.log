@@ -1,0 +1,33 @@
+[2026-06-25 16:43:43.275] [INFO] [SYSTEM] ═══════════════════════════════════════
+[2026-06-25 16:43:43.275] [INFO] [SYSTEM] 程序启动 — 2026-06-25 16:43:43
+[2026-06-25 16:43:43.275] [INFO] [SYSTEM] 日志文件: E:\tare\Trae_project\Map_Path_Tracking_Car\debug_logs\RTK——车_20260625_164343.log
+[2026-06-25 16:43:46.091] [INFO] [STDOUT] [RTK——车.py:871 main()] ============================================================
+[2026-06-25 16:43:46.092] [INFO] [STDOUT] [RTK——车.py:872 main()]   RTK——车  v1.0  —  RTK定位导航与循迹控制
+[2026-06-25 16:43:46.093] [INFO] [STDOUT] [RTK——车.py:873 main()] ============================================================
+[2026-06-25 16:43:46.095] [INFO] [STDOUT] [RTK——车.py:874 main()]   MQTT: broker.emqx.io:1883
+[2026-06-25 16:43:46.095] [INFO] [STDOUT] [RTK——车.py:875 main()]   移动站 IMEI: 864865086384832
+[2026-06-25 16:43:46.095] [INFO] [STDOUT] [RTK——车.py:876 main()]   小车串口: COM6 115200bps
+[2026-06-25 16:43:46.096] [INFO] [STDOUT] [RTK——车.py:877 main()]   期望速度: 1.0 m/s
+[2026-06-25 16:43:46.096] [INFO] [STDOUT] [RTK——车.py:878 main()]   航向辅助: 启用 Kp=5.0
+[2026-06-25 16:43:46.096] [INFO] [STDOUT] [RTK——车.py:879 main()]   控制周期: 0.1s
+[2026-06-25 16:43:46.097] [INFO] [STDOUT] [RTK——车.py:880 main()] ============================================================
+[2026-06-25 16:43:46.097] [INFO] [STDOUT] [RTK——车.py:597 init_robot_serial()]   小车串口失败: could not open port 'COM6': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)
+[2026-06-25 16:43:46.098] [INFO] [STDOUT] [RTK——车.py:598 init_robot_serial()]   (将仅显示速度指令, 不实际发送)
+[2026-06-25 16:43:46.098] [INFO] [STDOUT] [RTK——车.py:897 main()] 加载轨迹: e:\tare\Trae_project\Map_Path_Tracking_Car\定位数据解析\trajectories\小车轨迹.csv
+[2026-06-25 16:43:46.110] [INFO] [STDOUT] [RTK——车.py:344 load_trajectory()]   轨迹加载: 8 个路点
+[2026-06-25 16:43:46.110] [INFO] [STDOUT] [RTK——车.py:354 load_trajectory()]     点0: (0.0, 0.0)
+[2026-06-25 16:43:46.110] [INFO] [STDOUT] [RTK——车.py:354 load_trajectory()]     点1: (0.2, 2.0)
+[2026-06-25 16:43:46.111] [INFO] [STDOUT] [RTK——车.py:354 load_trajectory()]     点2: (0.4, 4.0)
+[2026-06-25 16:43:46.111] [INFO] [STDOUT] [RTK——车.py:356 load_trajectory()]     ...
+[2026-06-25 16:43:46.112] [INFO] [STDOUT] [RTK——车.py:358 load_trajectory()]     点6: (6.1, 5.7)
+[2026-06-25 16:43:46.112] [INFO] [STDOUT] [RTK——车.py:358 load_trajectory()]     点7: (5.9, 3.7)
+[2026-06-25 16:43:50.769] [INFO] [STDOUT] [RTK——车.py:798 init_live_plot()]   [plot] live map ready
+[2026-06-25 16:43:50.770] [INFO] [STDOUT] [RTK——车.py:918 main()] 连接 MQTT: broker.emqx.io:1883 ...
+[2026-06-25 16:43:50.806] [INFO] [STDOUT] [RTK——车.py:922 main()]   [错误] MQTT 连接失败: [Errno 11001] getaddrinfo failed
+[2026-06-25 16:43:50.835] [INFO] [SYSTEM] ----- 运行统计 -----
+[2026-06-25 16:43:50.835] [INFO] [SYSTEM] 启动时间: 2026-06-25 16:43:43
+[2026-06-25 16:43:50.835] [INFO] [SYSTEM] 运行时长: 7.562 秒
+[2026-06-25 16:43:50.835] [INFO] [SYSTEM] 当前内存: 40802.7 KB
+[2026-06-25 16:43:50.836] [INFO] [SYSTEM] 内存峰值: 40956.6 KB
+[2026-06-25 16:43:50.836] [INFO] [SYSTEM] 程序结束 — 运行时长: 7.563 秒
+[2026-06-25 16:43:50.836] [INFO] [SYSTEM] ═══════════════════════════════════════
